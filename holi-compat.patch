@@ -1,0 +1,1333 @@
+diff --git a/include/dt-bindings/clock/mdss-10nm-pll-clk.h b/include/dt-bindings/clock/mdss-10nm-pll-clk.h
+index 4a4abe84..2ab0d675 100644
+--- a/include/dt-bindings/clock/mdss-10nm-pll-clk.h
++++ b/include/dt-bindings/clock/mdss-10nm-pll-clk.h
+@@ -52,4 +52,6 @@
+ #define	DP_VCO_DIVIDED_SIX_CLK_SRC	4
+ #define	DP_PHY_PLL_VCO_DIV_CLK		5
+ 
++#define DP_LINK_CLK_DIVSEL_TEN		1
++#define DP_VCO_DIVIDED_CLK_SRC_MUX	5
+ #endif
+diff --git a/include/dt-bindings/clock/mdss-14nm-pll-clk.h b/include/dt-bindings/clock/mdss-14nm-pll-clk.h
+index 7175ac20..60d2a844 100644
+--- a/include/dt-bindings/clock/mdss-14nm-pll-clk.h
++++ b/include/dt-bindings/clock/mdss-14nm-pll-clk.h
+@@ -1,42 +1,42 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2016,2018-2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2016,2018-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef __MDSS_14NM_PLL_CLK_H
+ #define __MDSS_14NM_PLL_CLK_H
+ 
+ /* DSI PLL clocks */
+-#define BYTE0_MUX_CLK             0
+-#define BYTE0_SRC_CLK             1
+-#define PIX0_MUX_CLK              2
+-#define PIX0_SRC_CLK              3
+-#define N2_DIV_0_CLK              4
+-#define POST_N1_DIV_0_CLK         5
+-#define VCO_CLK_0_CLK             6
+-#define SHADOW_BYTE0_SRC_CLK      7
+-#define SHADOW_PIX0_SRC_CLK       8
+-#define SHADOW_N2_DIV_0_CLK       9
+-#define SHADOW_POST_N1_DIV_0_CLK  10
+-#define SHADOW_VCO_CLK_0_CLK      11
+-#define BYTE1_MUX_CLK             12
+-#define BYTE1_SRC_CLK             13
+-#define PIX1_MUX_CLK              14
+-#define PIX1_SRC_CLK              15
+-#define N2_DIV_1_CLK              16
+-#define POST_N1_DIV_1_CLK         17
+-#define VCO_CLK_1_CLK             18
+-#define SHADOW_BYTE1_SRC_CLK      19
+-#define SHADOW_PIX1_SRC_CLK       20
+-#define SHADOW_N2_DIV_1_CLK       21
+-#define SHADOW_POST_N1_DIV_1_CLK  22
+-#define SHADOW_VCO_CLK_1_CLK      23
++#define BYTE0_MUX_CLK               0
++#define BYTE0_SRC_CLK               1
++#define PIX0_MUX_CLK                2
++#define PIX0_SRC_CLK                3
++#define N2_DIV_0_CLK                4
++#define POST_N1_DIV_0_CLK           5
++#define VCO_CLK_0_CLK               6
++#define SHADOW_BYTE0_SRC_CLK        7
++#define SHADOW_PIX0_SRC_CLK         8
++#define SHADOW_N2_DIV_0_CLK         9
++#define SHADOW_POST_N1_DIV_0_CLK    10
++#define SHADOW_VCO_CLK_0_CLK        11
++#define BYTE1_MUX_CLK               12
++#define BYTE1_SRC_CLK               13
++#define PIX1_MUX_CLK                14
++#define PIX1_SRC_CLK                15
++#define N2_DIV_1_CLK                16
++#define POST_N1_DIV_1_CLK           17
++#define VCO_CLK_1_CLK               18
++#define SHADOW_BYTE1_SRC_CLK        19
++#define SHADOW_PIX1_SRC_CLK         20
++#define SHADOW_N2_DIV_1_CLK         21
++#define SHADOW_POST_N1_DIV_1_CLK    22
++#define SHADOW_VCO_CLK_1_CLK        23
+ 
+ /* DP PLL clocks */
+-#define DP_VCO_CLK			0
+-#define DP_PHY_PLL_LINK_CLK		1
+-#define DP_VCO_DIVSEL_FOUR_CLK_SRC	2
+-#define DP_VCO_DIVSEL_TWO_CLK_SRC	3
+-#define DP_PHY_PLL_VCO_DIV_CLK		4
++#define DP_VCO_CLK                  0
++#define DP_PHY_PLL_LINK_CLK         1
++#define DP_VCO_DIVSEL_FOUR_CLK_SRC  2
++#define DP_VCO_DIVSEL_TWO_CLK_SRC   3
++#define DP_PHY_PLL_VCO_DIV_CLK      4
+ 
+ #endif
+diff --git a/include/dt-bindings/clock/mdss-7nm-pll-clk.h b/include/dt-bindings/clock/mdss-7nm-pll-clk.h
+index d414a8a6..bee9f7ed 100644
+--- a/include/dt-bindings/clock/mdss-7nm-pll-clk.h
++++ b/include/dt-bindings/clock/mdss-7nm-pll-clk.h
+@@ -1,74 +1,77 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2017-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef __MDSS_7NM_PLL_CLK_H
+ #define __MDSS_7NM_PLL_CLK_H
+ 
+ /* DSI PLL clocks */
+-#define VCO_CLK_0		0
+-#define PLL_OUT_DIV_0_CLK	1
+-#define BITCLK_SRC_0_CLK	2
+-#define BYTECLK_SRC_0_CLK	3
+-#define POST_BIT_DIV_0_CLK	4
+-#define POST_VCO_DIV_0_CLK	5
+-#define BYTECLK_MUX_0_CLK	6
+-#define PCLK_SRC_MUX_0_CLK	7
+-#define PCLK_SRC_0_CLK		8
+-#define PCLK_MUX_0_CLK		9
+-#define SHADOW_VCO_CLK_0		10
+-#define SHADOW_PLL_OUT_DIV_0_CLK	11
+-#define SHADOW_BITCLK_SRC_0_CLK		12
+-#define SHADOW_BYTECLK_SRC_0_CLK	13
+-#define SHADOW_POST_BIT_DIV_0_CLK	14
+-#define SHADOW_POST_VCO_DIV_0_CLK	15
+-#define SHADOW_PCLK_SRC_MUX_0_CLK	16
+-#define SHADOW_PCLK_SRC_0_CLK		17
++#define VCO_CLK_0                       0
++#define PLL_OUT_DIV_0_CLK               1
++#define BITCLK_SRC_0_CLK                2
++#define BYTECLK_SRC_0_CLK               3
++#define POST_BIT_DIV_0_CLK              4
++#define POST_VCO_DIV_0_CLK              5
++#define BYTECLK_MUX_0_CLK               6
++#define PCLK_SRC_MUX_0_CLK              7
++#define PCLK_SRC_0_CLK                  8
++#define PCLK_MUX_0_CLK                  9
++
+ /* CPHY clocks for DSI-0 PLL */
+-#define CPHY_BYTECLK_SRC_0_CLK	18
+-#define POST_VCO_DIV3_5_0_CLK	19
+-#define CPHY_PCLK_SRC_MUX_0_CLK	20
+-#define CPHY_PCLK_SRC_0_CLK	21
++#define CPHY_BYTECLK_SRC_0_CLK          10
++#define POST_VCO_DIV3_5_0_CLK           11
++#define CPHY_PCLK_SRC_MUX_0_CLK         12
++#define CPHY_PCLK_SRC_0_CLK             13
++
++#define SHADOW_VCO_CLK_0                14
++#define SHADOW_PLL_OUT_DIV_0_CLK        15
++#define SHADOW_BITCLK_SRC_0_CLK         16
++#define SHADOW_BYTECLK_SRC_0_CLK        17
++#define SHADOW_POST_BIT_DIV_0_CLK       18
++#define SHADOW_POST_VCO_DIV_0_CLK       19
++#define SHADOW_PCLK_SRC_MUX_0_CLK       20
++#define SHADOW_PCLK_SRC_0_CLK           21
+ #define SHADOW_CPHY_BYTECLK_SRC_0_CLK   22
+ #define SHADOW_POST_VCO_DIV3_5_0_CLK    23
+ #define SHADOW_CPHY_PCLK_SRC_MUX_0_CLK  24
+ #define SHADOW_CPHY_PCLK_SRC_0_CLK      25
++#define VCO_CLK_1                       26
++#define PLL_OUT_DIV_1_CLK               27
++#define BITCLK_SRC_1_CLK                28
++#define BYTECLK_SRC_1_CLK               29
++#define POST_BIT_DIV_1_CLK              30
++#define POST_VCO_DIV_1_CLK              31
++#define BYTECLK_MUX_1_CLK               32
++#define PCLK_SRC_MUX_1_CLK              33
++#define PCLK_SRC_1_CLK                  34
++#define PCLK_MUX_1_CLK                  35
+ 
+-#define VCO_CLK_1		26
+-#define PLL_OUT_DIV_1_CLK	27
+-#define BITCLK_SRC_1_CLK	28
+-#define BYTECLK_SRC_1_CLK	29
+-#define POST_BIT_DIV_1_CLK	30
+-#define POST_VCO_DIV_1_CLK	31
+-#define BYTECLK_MUX_1_CLK	32
+-#define PCLK_SRC_MUX_1_CLK	33
+-#define PCLK_SRC_1_CLK		34
+-#define PCLK_MUX_1_CLK		35
+-#define SHADOW_VCO_CLK_1		36
+-#define SHADOW_PLL_OUT_DIV_1_CLK	37
+-#define SHADOW_BITCLK_SRC_1_CLK		38
+-#define SHADOW_BYTECLK_SRC_1_CLK	39
+-#define SHADOW_POST_BIT_DIV_1_CLK	40
+-#define SHADOW_POST_VCO_DIV_1_CLK	41
+-#define SHADOW_PCLK_SRC_MUX_1_CLK	42
+-#define SHADOW_PCLK_SRC_1_CLK		43
+ /* CPHY clocks for DSI-1 PLL */
+-#define CPHY_BYTECLK_SRC_1_CLK	44
+-#define POST_VCO_DIV3_5_1_CLK	45
+-#define CPHY_PCLK_SRC_MUX_1_CLK	46
+-#define CPHY_PCLK_SRC_1_CLK	47
++#define CPHY_BYTECLK_SRC_1_CLK          36
++#define POST_VCO_DIV3_5_1_CLK           37
++#define CPHY_PCLK_SRC_MUX_1_CLK         38
++#define CPHY_PCLK_SRC_1_CLK             39
++
++#define SHADOW_VCO_CLK_1                40
++#define SHADOW_PLL_OUT_DIV_1_CLK        41
++#define SHADOW_BITCLK_SRC_1_CLK         42
++#define SHADOW_BYTECLK_SRC_1_CLK        43
++#define SHADOW_POST_BIT_DIV_1_CLK       44
++#define SHADOW_POST_VCO_DIV_1_CLK       45
++#define SHADOW_PCLK_SRC_MUX_1_CLK       46
++#define SHADOW_PCLK_SRC_1_CLK           47
+ #define SHADOW_CPHY_BYTECLK_SRC_1_CLK   48
+ #define SHADOW_POST_VCO_DIV3_5_1_CLK    49
+ #define SHADOW_CPHY_PCLK_SRC_MUX_1_CLK  50
+ #define SHADOW_CPHY_PCLK_SRC_1_CLK      51
+ 
+-
+ /* DP PLL clocks */
+-#define	DP_VCO_CLK	0
+-#define	DP_LINK_CLK_DIVSEL_TEN	1
+-#define	DP_VCO_DIVIDED_TWO_CLK_SRC	2
+-#define	DP_VCO_DIVIDED_FOUR_CLK_SRC	3
+-#define	DP_VCO_DIVIDED_SIX_CLK_SRC	4
+-#define	DP_VCO_DIVIDED_CLK_SRC_MUX	5
++#define DP_VCO_CLK                      0
++#define DP_LINK_CLK_DIVSEL_TEN          1
++#define DP_VCO_DIVIDED_TWO_CLK_SRC      2
++#define DP_VCO_DIVIDED_FOUR_CLK_SRC     3
++#define DP_VCO_DIVIDED_SIX_CLK_SRC      4
++#define DP_VCO_DIVIDED_CLK_SRC_MUX      5
++
+ #endif
+diff --git a/include/dt-bindings/clock/qcom,aop-qmp.h b/include/dt-bindings/clock/qcom,aop-qmp.h
+index aa93ca26..ebd6626e 100644
+--- a/include/dt-bindings/clock/qcom,aop-qmp.h
++++ b/include/dt-bindings/clock/qcom,aop-qmp.h
+@@ -1,5 +1,5 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+-/* Copyright (c) 2018, 2020, The Linux Foundation. All rights reserved. */
++/* Copyright (c) 2019-2020, The Linux Foundation. All rights reserved. */
+ 
+ #ifndef _DT_BINDINGS_CLK_QCOM_AOP_QMP_H
+ #define _DT_BINDINGS_CLK_QCOM_AOP_QMP_H
+diff --git a/include/dt-bindings/clock/qcom,dispcc-scuba.h b/include/dt-bindings/clock/qcom,dispcc-scuba.h
+index 823d70e6..ba720149 100644
+--- a/include/dt-bindings/clock/qcom,dispcc-scuba.h
++++ b/include/dt-bindings/clock/qcom,dispcc-scuba.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2019-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef _DT_BINDINGS_CLK_QCOM_DISP_CC_SCUBA_H
+diff --git a/include/dt-bindings/clock/qcom,gcc-scuba.h b/include/dt-bindings/clock/qcom,gcc-scuba.h
+index f4eb89ce..ad61a077 100644
+--- a/include/dt-bindings/clock/qcom,gcc-scuba.h
++++ b/include/dt-bindings/clock/qcom,gcc-scuba.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2019-2020, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2019-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef _DT_BINDINGS_CLK_QCOM_GCC_SCUBA_H
+diff --git a/include/dt-bindings/clock/qcom,gpucc-scuba.h b/include/dt-bindings/clock/qcom,gpucc-scuba.h
+index 6fe6d951..ad84fcfd 100644
+--- a/include/dt-bindings/clock/qcom,gpucc-scuba.h
++++ b/include/dt-bindings/clock/qcom,gpucc-scuba.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2019-2020, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2019-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef _DT_BINDINGS_CLK_QCOM_GPU_CC_SCUBA_H
+diff --git a/include/dt-bindings/clock/qcom,rpmcc.h b/include/dt-bindings/clock/qcom,rpmcc.h
+index 74d8d891..a3c17f28 100644
+--- a/include/dt-bindings/clock/qcom,rpmcc.h
++++ b/include/dt-bindings/clock/qcom,rpmcc.h
+@@ -1,14 +1,6 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright 2015 Linaro Limited
+- *
+- * This software is licensed under the terms of the GNU General Public
+- * License version 2, as published by the Free Software Foundation, and
+- * may be copied, distributed, and modified under those terms.
+- *
+- * This program is distributed in the hope that it will be useful,
+- * but WITHOUT ANY WARRANTY; without even the implied warranty of
+- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- * GNU General Public License for more details.
++ * Copyright 2015-2020, Linaro Limited
+  */
+ 
+ #ifndef _DT_BINDINGS_CLK_MSM_RPMCC_H
+@@ -109,131 +101,58 @@
+ #define RPM_SMD_DIV_A_CLK1			59
+ #define RPM_SMD_DIV_CLK2			60
+ #define RPM_SMD_DIV_A_CLK2			61
+-#define RPM_SMD_DIV_CLK3			61
+-#define RPM_SMD_DIV_A_CLK3			62
+-#define RPM_SMD_DIFF_CLK			63
+-#define RPM_SMD_DIFF_A_CLK			64
+-#define RPM_SMD_CXO_D0_PIN			64
+-#define RPM_SMD_CXO_D0_A_PIN			65
+-#define RPM_SMD_CXO_D1_PIN			66
+-#define RPM_SMD_CXO_D1_A_PIN			67
+-#define RPM_SMD_CXO_A0_PIN			68
+-#define RPM_SMD_CXO_A0_A_PIN			69
+-#define RPM_SMD_CXO_A1_PIN			70
+-#define RPM_SMD_CXO_A1_A_PIN			71
+-#define RPM_SMD_CXO_A2_PIN			72
+-#define RPM_SMD_CXO_A2_A_PIN			73
+-#define RPM_SMD_QPIC_CLK			74
+-#define RPM_SMD_QPIC_A_CLK			75
+-#define RPM_SMD_CE1_CLK				76
+-#define RPM_SMD_CE1_A_CLK			77
+-#define RPM_SMD_HWKM_CLK			78
+-#define RPM_SMD_HWKM_A_CLK			79
+-#define RPM_SMD_PKA_CLK				80
+-#define RPM_SMD_PKA_A_CLK			81
+-#define RPM_SMD_BIMC_GPU_CLK			82
+-#define RPM_SMD_BIMC_GPU_A_CLK			83
+-#define RPM_SMD_LN_BB_CLK			84
+-#define RPM_SMD_LN_BB_CLK_A			85
+-#define RPM_SMD_LN_BB_CLK_PIN			86
+-#define RPM_SMD_LN_BB_CLK_A_PIN			87
+-#define RPM_SMD_RF_CLK3				88
+-#define RPM_SMD_RF_CLK3_A			89
+-#define RPM_SMD_RF_CLK3_PIN			90
+-#define RPM_SMD_RF_CLK3_A_PIN			91
+-#define RPM_SMD_LN_BB_CLK1			92
+-#define RPM_SMD_LN_BB_CLK1_A			93
+-#define RPM_SMD_LN_BB_CLK1_PIN			94
+-#define RPM_SMD_LN_BB_CLK1_A_PIN		95
++#define RPM_SMD_DIV_CLK3			62
++#define RPM_SMD_DIV_A_CLK3			63
++#define RPM_SMD_DIFF_CLK			64
++#define RPM_SMD_DIFF_A_CLK			65
++#define RPM_SMD_CXO_D0_PIN			66
++#define RPM_SMD_CXO_D0_A_PIN			67
++#define RPM_SMD_CXO_D1_PIN			68
++#define RPM_SMD_CXO_D1_A_PIN			69
++#define RPM_SMD_CXO_A0_PIN			70
++#define RPM_SMD_CXO_A0_A_PIN			71
++#define RPM_SMD_CXO_A1_PIN			72
++#define RPM_SMD_CXO_A1_A_PIN			73
++#define RPM_SMD_CXO_A2_PIN			74
++#define RPM_SMD_CXO_A2_A_PIN			75
++#define RPM_SMD_QPIC_CLK			76
++#define RPM_SMD_QPIC_A_CLK			77
++#define RPM_SMD_CE1_CLK				78
++#define RPM_SMD_CE1_A_CLK			79
++#define RPM_SMD_HWKM_CLK			80
++#define RPM_SMD_HWKM_A_CLK			81
++#define RPM_SMD_PKA_CLK				82
++#define RPM_SMD_PKA_A_CLK			83
++#define RPM_SMD_BIMC_GPU_CLK			84
++#define RPM_SMD_BIMC_GPU_A_CLK			85
++#define RPM_SMD_LN_BB_CLK			86
++#define RPM_SMD_LN_BB_CLK_A			87
++#define RPM_SMD_LN_BB_CLK_PIN			88
++#define RPM_SMD_LN_BB_CLK_A_PIN			89
++#define RPM_SMD_RF_CLK3				90
++#define RPM_SMD_RF_CLK3_A			91
++#define RPM_SMD_RF_CLK3_PIN			92
++#define RPM_SMD_RF_CLK3_A_PIN			93
++#define RPM_SMD_LN_BB_CLK1			94
++#define RPM_SMD_LN_BB_CLK1_A			95
+ #define RPM_SMD_LN_BB_CLK2			96
+ #define RPM_SMD_LN_BB_CLK2_A			97
+-#define RPM_SMD_LN_BB_CLK2_PIN			98
+-#define RPM_SMD_LN_BB_CLK2_A_PIN		99
+-#define RPM_SMD_LN_BB_CLK3			100
+-#define RPM_SMD_LN_BB_CLK3_A		     101
+-#define RPM_SMD_LN_BB_CLK3_PIN		     102
+-#define RPM_SMD_LN_BB_CLK3_A_PIN	     103
+-#define RPM_SMD_MMAXI_CLK			     104
+-#define RPM_SMD_MMAXI_A_CLK			     105
+-#define RPM_SMD_AGGR1_NOC_CLK		     106
+-#define RPM_SMD_AGGR1_NOC_A_CLK		     107
+-#define RPM_SMD_AGGR2_NOC_CLK		     108
+-#define RPM_SMD_AGGR2_NOC_A_CLK		     109
+-#define RPM_SMD_CNOC_PERIPH_CLK		     110
+-#define RPM_SMD_CNOC_PERIPH_A_CLK	     111
+-#define RPM_SMD_MMSSNOC_AXI_CLK		     112
+-#define RPM_SMD_MMSSNOC_AXI_A_CLK	     113
+-#define RPM_SMD_CPUSS_GNOC_CLK			114
+-#define RPM_SMD_CPUSS_GNOC_A_CLK			115
+-#define RPM_SMD_SYSMMNOC_CLK			 116
+-#define RPM_SMD_SYSMMNOC_A_CLK			 117
+-#define PNOC_MSMBUS_CLK				     118
+-#define PNOC_MSMBUS_A_CLK			     119
+-#define PNOC_KEEPALIVE_A_CLK		     120
+-#define SNOC_MSMBUS_CLK				     121
+-#define SNOC_MSMBUS_A_CLK			     122
+-#define BIMC_MSMBUS_CLK				     123
+-#define BIMC_MSMBUS_A_CLK			     124
+-#define PNOC_USB_CLK				     125
+-#define PNOC_USB_A_CLK				     126
+-#define SNOC_USB_CLK				     127
+-#define SNOC_USB_A_CLK				     128
+-#define BIMC_USB_CLK				     129
+-#define BIMC_USB_A_CLK				     130
+-#define SNOC_WCNSS_A_CLK			     131
+-#define BIMC_WCNSS_A_CLK			     132
+-#define MCD_CE1_CLK				         133
+-#define QCEDEV_CE1_CLK				     134
+-#define QCRYPTO_CE1_CLK				     135
+-#define QSEECOM_CE1_CLK				     136
+-#define SCM_CE1_CLK				         137
+-#define CXO_SMD_OTG_CLK				     138
+-#define CXO_SMD_LPM_CLK				     139
+-#define CXO_SMD_PIL_PRONTO_CLK		     140
+-#define CXO_SMD_PIL_MSS_CLK			     141
+-#define CXO_SMD_WLAN_CLK			     142
+-#define CXO_SMD_PIL_LPASS_CLK		     143
+-#define CXO_SMD_PIL_CDSP_CLK		     144
+-#define CXO_DWC3_CLK				     145
+-#define CNOC_MSMBUS_CLK				     146
+-#define CNOC_MSMBUS_A_CLK			     147
+-#define CNOC_KEEPALIVE_A_CLK		     148
+-#define SNOC_KEEPALIVE_A_CLK			 149
+-#define CPP_MMNRT_MSMBUS_CLK			 150
+-#define CPP_MMNRT_MSMBUS_A_CLK			 151
+-#define JPEG_MMNRT_MSMBUS_CLK			 152
+-#define JPEG_MMNRT_MSMBUS_A_CLK			 153
+-#define VENUS_MMNRT_MSMBUS_CLK			 154
+-#define VENUS_MMNRT_MSMBUS_A_CLK		 155
+-#define ARM9_MMNRT_MSMBUS_CLK			 156
+-#define ARM9_MMNRT_MSMBUS_A_CLK			 157
+-#define MDP_MMRT_MSMBUS_CLK			     158
+-#define MDP_MMRT_MSMBUS_A_CLK			 159
+-#define VFE_MMRT_MSMBUS_CLK			     160
+-#define VFE_MMRT_MSMBUS_A_CLK			 161
+-#define QUP0_MSMBUS_SNOC_PERIPH_CLK			162
+-#define QUP0_MSMBUS_SNOC_PERIPH_A_CLK	    163
+-#define QUP1_MSMBUS_SNOC_PERIPH_CLK		    164
+-#define QUP1_MSMBUS_SNOC_PERIPH_A_CLK	    165
+-#define QUP2_MSMBUS_SNOC_PERIPH_CLK         166
+-#define QUP2_MSMBUS_SNOC_PERIPH_A_CLK       167
+-#define DAP_MSMBUS_SNOC_PERIPH_CLK		    168
+-#define DAP_MSMBUS_SNOC_PERIPH_A_CLK	    169
+-#define SDC1_MSMBUS_SNOC_PERIPH_CLK		    170
+-#define SDC1_MSMBUS_SNOC_PERIPH_A_CLK	    171
+-#define SDC2_MSMBUS_SNOC_PERIPH_CLK		    172
+-#define SDC2_MSMBUS_SNOC_PERIPH_A_CLK	    173
+-#define CRYPTO_MSMBUS_SNOC_PERIPH_CLK	    174
+-#define CRYPTO_MSMBUS_SNOC_PERIPH_A_CLK		175
+-#define SDC1_SLV_MSMBUS_SNOC_PERIPH_CLK		176
+-#define SDC1_SLV_MSMBUS_SNOC_PERIPH_A_CLK	177
+-#define SDC2_SLV_MSMBUS_SNOC_PERIPH_CLK		178
+-#define SDC2_SLV_MSMBUS_SNOC_PERIPH_A_CLK	179
+-#define AGGR2_NOC_MSMBUS_CLK		        180
+-#define AGGR2_NOC_MSMBUS_A_CLK		        181
+-#define AGGR2_NOC_SMMU_CLK			182
+-#define AGGR2_NOC_USB_CLK			183
+-#define SYSMMNOC_MSMBUS_CLK			184
+-#define SYSMMNOC_MSMBUS_A_CLK			185
++#define RPM_SMD_LN_BB_CLK3			98
++#define RPM_SMD_LN_BB_CLK3_A			99
++#define RPM_SMD_LN_BB_CLK3_PIN			100
++#define RPM_SMD_LN_BB_CLK3_A_PIN		101
++#define RPM_SMD_MMAXI_CLK			102
++#define RPM_SMD_MMAXI_A_CLK			103
++#define RPM_SMD_AGGR1_NOC_CLK			104
++#define RPM_SMD_AGGR1_NOC_A_CLK			105
++#define RPM_SMD_AGGR2_NOC_CLK			106
++#define RPM_SMD_AGGR2_NOC_A_CLK			107
++#define RPM_SMD_RF_CLK5				108
++#define RPM_SMD_RF_CLK5_A			109
++#define RPM_SMD_RF_CLK5_PIN			110
++#define RPM_SMD_RF_CLK5_A_PIN			111
++#define RPM_SMD_BIMC_FREQ_LOG			112
++#define RPM_SMD_CPUSS_GNOC_CLK			113
++#define RPM_SMD_CPUSS_GNOC_A_CLK		114
+ 
+ #endif
+diff --git a/include/dt-bindings/gpio/gpio.h b/include/dt-bindings/gpio/gpio.h
+index 2cc10ae4..c029467e 100644
+--- a/include/dt-bindings/gpio/gpio.h
++++ b/include/dt-bindings/gpio/gpio.h
+@@ -33,4 +33,10 @@
+ #define GPIO_PERSISTENT 0
+ #define GPIO_TRANSITORY 8
+ 
++/* Bit 4 express pull up */
++#define GPIO_PULL_UP 16
++
++/* Bit 5 express pull down */
++#define GPIO_PULL_DOWN 32
++
+ #endif
+diff --git a/include/dt-bindings/iio/qcom,spmi-adc7-pmk8350.h b/include/dt-bindings/iio/qcom,spmi-adc7-pmk8350.h
+index 4f89bff2..7caef921 100644
+--- a/include/dt-bindings/iio/qcom,spmi-adc7-pmk8350.h
++++ b/include/dt-bindings/iio/qcom,spmi-adc7-pmk8350.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2019-2020 The Linux Foundation. All rights reserved.
++ * Copyright (c) 2019 The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef _DT_BINDINGS_QCOM_SPMI_VADC_PMK8350_H
+diff --git a/include/dt-bindings/iio/qcom,spmi-vadc.h b/include/dt-bindings/iio/qcom,spmi-vadc.h
+index 837f1246..5dcd8cdc 100644
+--- a/include/dt-bindings/iio/qcom,spmi-vadc.h
++++ b/include/dt-bindings/iio/qcom,spmi-vadc.h
+@@ -1,9 +1,8 @@
+-/* SPDX-License-Identifier: GPL-2.0-only */
++/* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Copyright (c) 2012-2014,2018-2020 The Linux Foundation. All rights reserved.
++ * Copyright (c) 2012-2014,2018-2021 The Linux Foundation. All rights reserved.
+  */
+ 
+-
+ #ifndef _DT_BINDINGS_QCOM_SPMI_VADC_H
+ #define _DT_BINDINGS_QCOM_SPMI_VADC_H
+ 
+@@ -109,8 +108,306 @@
+ #define VADC_LR_MUX10_PU1_PU2_AMUX_USB_ID	0xf9
+ #define VADC_LR_MUX3_BUF_PU1_PU2_XO_THERM	0xfc
+ 
+-/* ADC channels for SPMI VADC5*/
++/* ADC channels for SPMI PMIC5 */
++
++#define ADC5_REF_GND				0x00
++#define ADC5_1P25VREF				0x01
++#define ADC5_VREF_VADC				0x02
++#define ADC5_VREF_VADC5_DIV_3			0x82
++#define ADC5_VPH_PWR				0x83
++#define ADC5_VBAT_SNS				0x84
++#define ADC5_VCOIN				0x85
++#define ADC5_DIE_TEMP				0x06
++#define ADC5_USB_IN_I				0x07
++#define ADC5_USB_IN_V_16			0x08
++#define ADC5_CHG_TEMP				0x09
++#define ADC5_BAT_THERM				0x0a
++#define ADC5_BAT_ID				0x0b
++#define ADC5_XO_THERM				0x0c
++#define ADC5_AMUX_THM1				0x0d
++#define ADC5_AMUX_THM2				0x0e
++#define ADC5_AMUX_THM3				0x0f
++#define ADC5_AMUX_THM4				0x10
++#define ADC5_AMUX_THM5				0x11
++#define ADC5_GPIO1				0x12
++#define ADC5_GPIO2				0x13
++#define ADC5_GPIO3				0x14
++#define ADC5_GPIO4				0x15
++#define ADC5_GPIO5				0x16
++#define ADC5_GPIO6				0x17
++#define ADC5_GPIO7				0x18
++#define ADC5_SBUx				0x99
++#define ADC5_MID_CHG_DIV6			0x1e
++#define ADC5_OFF				0xff
++
++/* 30k pull-up1 */
++#define ADC5_BAT_THERM_30K_PU			0x2a
++#define ADC5_BAT_ID_30K_PU			0x2b
++#define ADC5_XO_THERM_30K_PU			0x2c
++#define ADC5_AMUX_THM1_30K_PU			0x2d
++#define ADC5_AMUX_THM2_30K_PU			0x2e
++#define ADC5_AMUX_THM3_30K_PU			0x2f
++#define ADC5_AMUX_THM4_30K_PU			0x30
++#define ADC5_AMUX_THM5_30K_PU			0x31
++#define ADC5_GPIO1_30K_PU			0x32
++#define ADC5_GPIO2_30K_PU			0x33
++#define ADC5_GPIO3_30K_PU			0x34
++#define ADC5_GPIO4_30K_PU			0x35
++#define ADC5_GPIO5_30K_PU			0x36
++#define ADC5_GPIO6_30K_PU			0x37
++#define ADC5_GPIO7_30K_PU			0x38
++#define ADC5_SBUx_30K_PU			0x39
++
++/* 100k pull-up2 */
++#define ADC5_BAT_THERM_100K_PU			0x4a
++#define ADC5_BAT_ID_100K_PU			0x4b
++#define ADC5_XO_THERM_100K_PU			0x4c
++#define ADC5_AMUX_THM1_100K_PU			0x4d
++#define ADC5_AMUX_THM2_100K_PU			0x4e
++#define ADC5_AMUX_THM3_100K_PU			0x4f
++#define ADC5_AMUX_THM4_100K_PU			0x50
++#define ADC5_AMUX_THM5_100K_PU			0x51
++#define ADC5_GPIO1_100K_PU			0x52
++#define ADC5_GPIO2_100K_PU			0x53
++#define ADC5_GPIO3_100K_PU			0x54
++#define ADC5_GPIO4_100K_PU			0x55
++#define ADC5_GPIO5_100K_PU			0x56
++#define ADC5_GPIO6_100K_PU			0x57
++#define ADC5_GPIO7_100K_PU			0x58
++#define ADC5_SBUx_100K_PU			0x59
++
++/* 400k pull-up3 */
++#define ADC5_BAT_THERM_400K_PU			0x6a
++#define ADC5_BAT_ID_400K_PU			0x6b
++#define ADC5_XO_THERM_400K_PU			0x6c
++#define ADC5_AMUX_THM1_400K_PU			0x6d
++#define ADC5_AMUX_THM2_400K_PU			0x6e
++#define ADC5_AMUX_THM3_400K_PU			0x6f
++#define ADC5_AMUX_THM4_400K_PU			0x70
++#define ADC5_AMUX_THM5_400K_PU			0x71
++#define ADC5_GPIO1_400K_PU			0x72
++#define ADC5_GPIO2_400K_PU			0x73
++#define ADC5_GPIO3_400K_PU			0x74
++#define ADC5_GPIO4_400K_PU			0x75
++#define ADC5_GPIO5_400K_PU			0x76
++#define ADC5_GPIO6_400K_PU			0x77
++#define ADC5_GPIO7_400K_PU			0x78
++#define ADC5_SBUx_400K_PU			0x79
++
++/* 1/3 Divider */
++#define ADC5_GPIO1_DIV3				0x92
++#define ADC5_GPIO2_DIV3				0x93
++#define ADC5_GPIO3_DIV3				0x94
++#define ADC5_GPIO4_DIV3				0x95
++#define ADC5_GPIO5_DIV3				0x96
++#define ADC5_GPIO6_DIV3				0x97
++#define ADC5_GPIO7_DIV3				0x98
++#define ADC5_SBUx_DIV3				0x99
++
++/* Current and combined current/voltage channels */
++#define ADC5_INT_EXT_ISENSE			0xa1
++#define ADC5_PARALLEL_ISENSE			0xa5
++#define ADC5_CUR_REPLICA_VDS			0xa7
++#define ADC5_CUR_SENS_BATFET_VDS_OFFSET		0xa9
++#define ADC5_CUR_SENS_REPLICA_VDS_OFFSET	0xab
++#define ADC5_EXT_SENS_OFFSET			0xad
++
++#define ADC5_INT_EXT_ISENSE_VBAT_VDATA		0xb0
++#define ADC5_INT_EXT_ISENSE_VBAT_IDATA		0xb1
++#define ADC5_EXT_ISENSE_VBAT_VDATA		0xb2
++#define ADC5_EXT_ISENSE_VBAT_IDATA		0xb3
++#define ADC5_PARALLEL_ISENSE_VBAT_VDATA		0xb4
++#define ADC5_PARALLEL_ISENSE_VBAT_IDATA		0xb5
++
++#define ADC5_MAX_CHANNEL			0xc0
++
++/* ADC channels for ADC for PMIC7 */
++
++#define ADC7_REF_GND				0x00
++#define ADC7_1P25VREF				0x01
++#define ADC7_VREF_VADC				0x02
++#define ADC7_DIE_TEMP				0x03
++
++#define ADC7_AMUX_THM1				0x04
++#define ADC7_AMUX_THM2				0x05
++#define ADC7_AMUX_THM3				0x06
++#define ADC7_AMUX_THM4				0x07
++#define ADC7_AMUX_THM5				0x08
++#define ADC7_AMUX_THM6				0x09
++#define ADC7_GPIO1				0x0a
++#define ADC7_GPIO2				0x0b
++#define ADC7_GPIO3				0x0c
++#define ADC7_GPIO4				0x0d
++
++#define ADC7_CHG_TEMP				0x10
++#define ADC7_USB_IN_V_16			0x11
++#define ADC7_VDC_16				0x12
++#define ADC7_CC1_ID				0x13
++#define ADC7_VREF_BAT_THERM			0x15
++#define ADC7_IIN_FB				0x17
++#define ADC7_ICHG_SMB				0x18
++#define ADC7_IIN_SMB				0x19
++#define ADC7_ICHG_FB				0xa1
++
++/* 30k pull-up1 */
++#define ADC7_AMUX_THM1_30K_PU			0x24
++#define ADC7_AMUX_THM2_30K_PU			0x25
++#define ADC7_AMUX_THM3_30K_PU			0x26
++#define ADC7_AMUX_THM4_30K_PU			0x27
++#define ADC7_AMUX_THM5_30K_PU			0x28
++#define ADC7_AMUX_THM6_30K_PU			0x29
++#define ADC7_GPIO1_30K_PU			0x2a
++#define ADC7_GPIO2_30K_PU			0x2b
++#define ADC7_GPIO3_30K_PU			0x2c
++#define ADC7_GPIO4_30K_PU			0x2d
++#define ADC7_CC1_ID_30K_PU			0x33
++
++/* 100k pull-up2 */
++#define ADC7_AMUX_THM1_100K_PU			0x44
++#define ADC7_AMUX_THM2_100K_PU			0x45
++#define ADC7_AMUX_THM3_100K_PU			0x46
++#define ADC7_AMUX_THM4_100K_PU			0x47
++#define ADC7_AMUX_THM5_100K_PU			0x48
++#define ADC7_AMUX_THM6_100K_PU			0x49
++#define ADC7_GPIO1_100K_PU			0x4a
++#define ADC7_GPIO2_100K_PU			0x4b
++#define ADC7_GPIO3_100K_PU			0x4c
++#define ADC7_GPIO4_100K_PU			0x4d
++#define ADC7_CC1_ID_100K_PU			0x53
++
++/* 400k pull-up3 */
++#define ADC7_AMUX_THM1_400K_PU			0x64
++#define ADC7_AMUX_THM2_400K_PU			0x65
++#define ADC7_AMUX_THM3_400K_PU			0x66
++#define ADC7_AMUX_THM4_400K_PU			0x67
++#define ADC7_AMUX_THM5_400K_PU			0x68
++#define ADC7_AMUX_THM6_400K_PU			0x69
++#define ADC7_GPIO1_400K_PU			0x6a
++#define ADC7_GPIO2_400K_PU			0x6b
++#define ADC7_GPIO3_400K_PU			0x6c
++#define ADC7_GPIO4_400K_PU			0x6d
++#define ADC7_CC1_ID_400K_PU			0x73
++
++/* 1/3 Divider */
++#define ADC7_GPIO1_DIV3				0x8a
++#define ADC7_GPIO2_DIV3				0x8b
++#define ADC7_GPIO3_DIV3				0x8c
++#define ADC7_GPIO4_DIV3				0x8d
++
++#define ADC7_VPH_PWR				0x8e
++#define ADC7_VBAT_SNS				0x8f
++
++#define ADC7_SBUx				0x94
++#define ADC7_VBAT_2S_MID			0x96
++#define ADC7_V_I_BAT_THERM			0xb8
++
++/* ADC channels for PMIC5 Gen3 */
++
++#define ADC5_GEN3_OFFSET_REF			0x00
++#define ADC5_GEN3_1P25VREF			0x01
++#define ADC5_GEN3_VREF_VADC			0x02
++#define ADC5_GEN3_DIE_TEMP			0x03
++
++#define ADC5_GEN3_AMUX1_THM			0x04
++#define ADC5_GEN3_AMUX2_THM			0x05
++#define ADC5_GEN3_AMUX3_THM			0x06
++#define ADC5_GEN3_AMUX4_THM			0x07
++#define ADC5_GEN3_AMUX5_THM			0x08
++#define ADC5_GEN3_AMUX6_THM			0x09
++#define ADC5_GEN3_AMUX1_GPIO			0x0a
++#define ADC5_GEN3_AMUX2_GPIO			0x0b
++#define ADC5_GEN3_AMUX3_GPIO			0x0c
++#define ADC5_GEN3_AMUX4_GPIO			0x0d
++
++#define ADC5_GEN3_CHG_TEMP			0x10
++#define ADC5_GEN3_USB_SNS_V_16			0x11
++#define ADC5_GEN3_VIN_DIV16_MUX			0x12
++#define ADC5_GEN3_VREF_BAT_THERM		0x15
++#define ADC5_GEN3_IIN_FB			0x17
++#define ADC5_GEN3_ICHG_SMB			0x18
++#define ADC5_GEN3_IIN_SMB			0x19
++#define ADC5_GEN3_ICHG_FB			0xa1
++
++/* 30k pull-up1 */
++#define ADC5_GEN3_AMUX1_THM_30K_PU		0x24
++#define ADC5_GEN3_AMUX2_THM_30K_PU		0x25
++#define ADC5_GEN3_AMUX3_THM_30K_PU		0x26
++#define ADC5_GEN3_AMUX4_THM_30K_PU		0x27
++#define ADC5_GEN3_AMUX5_THM_30K_PU		0x28
++#define ADC5_GEN3_AMUX6_THM_30K_PU		0x29
++#define ADC5_GEN3_AMUX1_GPIO_30K_PU		0x2a
++#define ADC5_GEN3_AMUX2_GPIO_30K_PU		0x2b
++#define ADC5_GEN3_AMUX3_GPIO_30K_PU		0x2c
++#define ADC5_GEN3_AMUX4_GPIO_30K_PU		0x2d
++
++/* 100k pull-up2 */
++#define ADC5_GEN3_AMUX1_THM_100K_PU		0x44
++#define ADC5_GEN3_AMUX2_THM_100K_PU		0x45
++#define ADC5_GEN3_AMUX3_THM_100K_PU		0x46
++#define ADC5_GEN3_AMUX4_THM_100K_PU		0x47
++#define ADC5_GEN3_AMUX5_THM_100K_PU		0x48
++#define ADC5_GEN3_AMUX6_THM_100K_PU		0x49
++#define ADC5_GEN3_AMUX1_GPIO_100K_PU		0x4a
++#define ADC5_GEN3_AMUX2_GPIO_100K_PU		0x4b
++#define ADC5_GEN3_AMUX3_GPIO_100K_PU		0x4c
++#define ADC5_GEN3_AMUX4_GPIO_100K_PU		0x4d
++
++/* 400k pull-up3 */
++#define ADC5_GEN3_AMUX1_THM_400K_PU		0x64
++#define ADC5_GEN3_AMUX2_THM_400K_PU		0x65
++#define ADC5_GEN3_AMUX3_THM_400K_PU		0x66
++#define ADC5_GEN3_AMUX4_THM_400K_PU		0x67
++#define ADC5_GEN3_AMUX5_THM_400K_PU		0x68
++#define ADC5_GEN3_AMUX6_THM_400K_PU		0x69
++#define ADC5_GEN3_AMUX1_GPIO_400K_PU		0x6a
++#define ADC5_GEN3_AMUX2_GPIO_400K_PU		0x6b
++#define ADC5_GEN3_AMUX3_GPIO_400K_PU		0x6c
++#define ADC5_GEN3_AMUX4_GPIO_400K_PU		0x6d
++
++/* 1/3 Divider */
++#define ADC5_GEN3_AMUX1_GPIO_DIV3		0x8a
++#define ADC5_GEN3_AMUX2_GPIO_DIV3		0x8b
++#define ADC5_GEN3_AMUX3_GPIO_DIV3		0x8c
++
++#define ADC5_GEN3_VPH_PWR			0x8e
++#define ADC5_GEN3_VBAT_SNS_QBG			0x8f
++
++#define ADC5_GEN3_VBAT_SNS_CHGR			0x94
++#define ADC5_GEN3_VBAT_2S_MID_QBG		0x96
++#define ADC5_GEN3_VBAT_2S_MID_CHGR		0x9d
++
++#define ADC5_OFFSET_EXT2			0xf8
++
++/* VADC scale function index */
++#define ADC_SCALE_DEFAULT			0
++#define ADC_SCALE_THERM_100K_PULLUP		1
++#define ADC_SCALE_PMIC_THERM			2
++#define ADC_SCALE_XOTHERM			3
++#define ADC_SCALE_PMI_CHG_TEMP			4
++#define ADC_SCALE_HW_CALIB_DEFAULT		5
++#define ADC_SCALE_HW_CALIB_THERM_100K_PULLUP	6
++#define ADC_SCALE_HW_CALIB_XOTHERM		7
++#define ADC_SCALE_HW_CALIB_PMIC_THERM		8
++#define ADC_SCALE_HW_CALIB_CUR			9
++#define ADC_SCALE_HW_CALIB_PM5_CHG_TEMP		10
++#define ADC_SCALE_HW_CALIB_PM5_SMB_TEMP		11
++#define ADC_SCALE_HW_CALIB_BATT_THERM_100K	12
++#define ADC_SCALE_HW_CALIB_BATT_THERM_30K	13
++#define ADC_SCALE_HW_CALIB_BATT_THERM_400K	14
++#define ADC_SCALE_HW_CALIB_PM5_SMB1398_TEMP	15
++#define ADC_SCALE_HW_CALIB_THERM_100K_PU_PM7	16
++#define ADC_SCALE_HW_CALIB_PMIC_THERM_PM7	17
++#define ADC_SCALE_HW_CALIB_PM7_SMB_TEMP		18
++#define ADC_SCALE_HW_CALIB_PM7_CHG_TEMP		19
++#define ADC_SCALE_HW_CALIB_CUR_RAW		20
++#define ADC_SCALE_HW_CALIB_PM2250_S3_DIE_TEMP	21
++#define ADC_SCALE_HW_CALIB_PM5_CUR		22
++#define ADC_SCALE_HW_CALIB_PM5_GEN3_BATT_THERM_100K	23
++#define ADC_SCALE_HW_CALIB_PM5_GEN3_BATT_ID_100K	24
++#define ADC_SCALE_HW_CALIB_PM5_GEN3_USB_IN_I	25
+ 
++
++/* 兼容补丁：基线驱动 qcom-spmi-adc5.c 需要的旧版 ADC_* 枚举（新版已改名 ADC5_*） */
+ #define ADC_REF_GND				0x00
+ #define ADC_1P25VREF				0x01
+ #define ADC_VREF_VADC				0x02
+@@ -141,8 +438,6 @@
+ #define ADC_MID_CHG_DIV6			0x1e
+ #define ANA_IN					0x1d
+ #define ADC_OFF					0xff
+-
+-/* 30k pull-up1 */
+ #define ADC_BAT_THERM_PU1			0x2a
+ #define ADC_BAT_ID_PU1				0x2b
+ #define ADC_XO_THERM_PU1			0x2c
+@@ -160,8 +455,6 @@
+ #define ADC_GPIO7_PU1				0x38
+ #define ADC_SBUx_PU1				0x39
+ #define ANA_IN					0x1d
+-
+-/* 100k pull-up2 */
+ #define ADC_BAT_THERM_PU2			0x4a
+ #define ADC_BAT_ID_PU2				0x4b
+ #define ADC_XO_THERM_PU2			0x4c
+@@ -178,8 +471,6 @@
+ #define ADC_GPIO6_PU2				0x57
+ #define ADC_GPIO7_PU2				0x58
+ #define ADC_SBUx_PU2				0x59
+-
+-/* 400k pull-up3 */
+ #define ADC_BAT_THERM_PU3			0x6a
+ #define ADC_BAT_ID_PU3				0x6b
+ #define ADC_XO_THERM_PU3			0x6c
+@@ -196,8 +487,6 @@
+ #define ADC_GPIO6_PU3				0x77
+ #define ADC_GPIO7_PU3				0x78
+ #define ADC_SBUx_PU3				0x79
+-
+-/* 1/3 Divider */
+ #define ADC_GPIO1_DIV3				0x92
+ #define ADC_GPIO2_DIV3				0x93
+ #define ADC_GPIO3_DIV3				0x94
+@@ -206,122 +495,19 @@
+ #define ADC_GPIO6_DIV3				0x97
+ #define ADC_GPIO7_DIV3				0x98
+ #define ADC_SBUx_DIV3				0x99
+-
+-/* Current and combined current/voltage channels */
+ #define ADC_INT_EXT_ISENSE			0xa1
+ #define ADC_PARALLEL_ISENSE			0xa5
+ #define ADC_CUR_REPLICA_VDS			0xa7
+ #define ADC_CUR_SENS_BATFET_VDS_OFFSET		0xa9
+ #define ADC_CUR_SENS_REPLICA_VDS_OFFSET		0xab
+ #define ADC_EXT_SENS_OFFSET			0xad
+-
+ #define ADC_INT_EXT_ISENSE_VBAT_VDATA		0xb0
+ #define ADC_INT_EXT_ISENSE_VBAT_IDATA		0xb1
+ #define ADC_EXT_ISENSE_VBAT_VDATA		0xb2
+ #define ADC_EXT_ISENSE_VBAT_IDATA		0xb3
+ #define ADC_PARALLEL_ISENSE_VBAT_VDATA		0xb4
+ #define ADC_PARALLEL_ISENSE_VBAT_IDATA		0xb5
+-
+ #define ADC_MAX_CHANNEL				0xc0
+-
+-/* VADC scale function index */
+-#define ADC_SCALE_DEFAULT			0x0
+-#define ADC_SCALE_THERM_100K_PULLUP		0x1
+-#define ADC_SCALE_PMIC_THERM			0x2
+-#define ADC_SCALE_XOTHERM			0x3
+-#define ADC_SCALE_PMI_CHG_TEMP			0x4
+-#define ADC_SCALE_HW_CALIB_DEFAULT		0x5
+-#define ADC_SCALE_HW_CALIB_THERM_100K_PULLUP	0x6
+-#define ADC_SCALE_HW_CALIB_XOTHERM		0x7
+-#define ADC_SCALE_HW_CALIB_PMIC_THERM		0x8
+-#define ADC_SCALE_HW_CALIB_CUR			0x9
+-#define ADC_SCALE_HW_CALIB_PM5_CHG_TEMP		0xA
+-#define ADC_SCALE_HW_CALIB_PM5_SMB_TEMP		0xB
+-#define ADC_SCALE_HW_CALIB_BATT_THERM_100K	0xC
+-#define ADC_SCALE_HW_CALIB_BATT_THERM_30K	0xD
+-#define ADC_SCALE_HW_CALIB_BATT_THERM_400K	0xE
+-#define ADC_SCALE_HW_CALIB_PM5_SMB1398_TEMP	0xF
+-#define ADC_SCALE_HW_CALIB_PM2250_S3_DIE_TEMP	0x10
+-
+-/* ADC channels for ADC for PMIC7 */
+-
+-#define ADC7_REF_GND				0x00
+-#define ADC7_1P25VREF				0x01
+-#define ADC7_VREF_VADC				0x02
+-#define ADC7_DIE_TEMP				0x03
+-
+-#define ADC7_AMUX_THM1				0x04
+-#define ADC7_AMUX_THM2				0x05
+-#define ADC7_AMUX_THM3				0x06
+-#define ADC7_AMUX_THM4				0x07
+-#define ADC7_AMUX_THM5				0x08
+-#define ADC7_AMUX_THM6				0x09
+-#define ADC7_GPIO1				0x0a
+-#define ADC7_GPIO2				0x0b
+-#define ADC7_GPIO3				0x0c
+-#define ADC7_GPIO4				0x0d
+-
+-#define ADC7_CHG_TEMP				0x10
+-#define ADC7_USB_IN_V_16			0x11
+-#define ADC7_VDC_16				0x12
+-#define ADC7_CC1_ID				0x13
+-#define ADC7_VREF_BAT_THERM			0x15
+-#define ADC7_IIN_FB				0x17
+-
+-/* 30k pull-up1 */
+-#define ADC7_AMUX_THM1_30K_PU			0x24
+-#define ADC7_AMUX_THM2_30K_PU			0x25
+-#define ADC7_AMUX_THM3_30K_PU			0x26
+-#define ADC7_AMUX_THM4_30K_PU			0x27
+-#define ADC7_AMUX_THM5_30K_PU			0x28
+-#define ADC7_AMUX_THM6_30K_PU			0x29
+-#define ADC7_GPIO1_30K_PU			0x2a
+-#define ADC7_GPIO2_30K_PU			0x2b
+-#define ADC7_GPIO3_30K_PU			0x2c
+-#define ADC7_GPIO4_30K_PU			0x2d
+-#define ADC7_CC1_ID_30K_PU			0x33
+-
+-/* 100k pull-up2 */
+-#define ADC7_AMUX_THM1_100K_PU			0x44
+-#define ADC7_AMUX_THM2_100K_PU			0x45
+-#define ADC7_AMUX_THM3_100K_PU			0x46
+-#define ADC7_AMUX_THM4_100K_PU			0x47
+-#define ADC7_AMUX_THM5_100K_PU			0x48
+-#define ADC7_AMUX_THM6_100K_PU			0x49
+-#define ADC7_GPIO1_100K_PU			0x4a
+-#define ADC7_GPIO2_100K_PU			0x4b
+-#define ADC7_GPIO3_100K_PU			0x4c
+-#define ADC7_GPIO4_100K_PU			0x4d
+-#define ADC7_CC1_ID_100K_PU			0x53
+-
+-/* 400k pull-up3 */
+-#define ADC7_AMUX_THM1_400K_PU			0x64
+-#define ADC7_AMUX_THM2_400K_PU			0x65
+-#define ADC7_AMUX_THM3_400K_PU			0x66
+-#define ADC7_AMUX_THM4_400K_PU			0x67
+-#define ADC7_AMUX_THM5_400K_PU			0x68
+-#define ADC7_AMUX_THM6_400K_PU			0x69
+-#define ADC7_GPIO1_400K_PU			0x6a
+-#define ADC7_GPIO2_400K_PU			0x6b
+-#define ADC7_GPIO3_400K_PU			0x6c
+-#define ADC7_GPIO4_400K_PU			0x6d
+-#define ADC7_CC1_ID_400K_PU			0x73
+-
+-/* 1/3 Divider */
+-#define ADC7_GPIO1_DIV3				0x8a
+-#define ADC7_GPIO2_DIV3				0x8b
+-#define ADC7_GPIO3_DIV3				0x8c
+-#define ADC7_GPIO4_DIV3				0x8d
+-
+-#define ADC7_VPH_PWR				0x8e
+-#define ADC7_VBAT_SNS				0x8f
+-
+-#define ADC7_SBUx				0x94
+-#define ADC7_VBAT_2S_MID			0x96
+-
+-/* VADC scale function index */
+-#define ADC_SCALE_HW_CALIB_THERM_100K_PU_PM7	0x11
+-#define ADC_SCALE_HW_CALIB_PMIC_THERM_PM7	0x12
+ #define ADC_SCALE_BATT_THERM_QRD_215		0x13
+ 
+ #endif /* _DT_BINDINGS_QCOM_SPMI_VADC_H */
+diff --git a/include/dt-bindings/input/qcom,qpnp-power-on.h b/include/dt-bindings/input/qcom,qpnp-power-on.h
+index e940d4cb..d74cf0d5 100644
+--- a/include/dt-bindings/input/qcom,qpnp-power-on.h
++++ b/include/dt-bindings/input/qcom,qpnp-power-on.h
+@@ -1,6 +1,6 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2018, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef _DT_BINDINGS_INPUT_QCOM_POWER_ON_H
+diff --git a/include/dt-bindings/interrupt-controller/arm-gic.h b/include/dt-bindings/interrupt-controller/arm-gic.h
+index 0c85f65c..35b6f69b 100644
+--- a/include/dt-bindings/interrupt-controller/arm-gic.h
++++ b/include/dt-bindings/interrupt-controller/arm-gic.h
+@@ -1,4 +1,4 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
++/* SPDX-License-Identifier: GPL-2.0 OR MIT */
+ /*
+  * This header provides constants for the ARM GIC.
+  */
+diff --git a/include/dt-bindings/interrupt-controller/irq.h b/include/dt-bindings/interrupt-controller/irq.h
+index a8b31055..9e3d183e 100644
+--- a/include/dt-bindings/interrupt-controller/irq.h
++++ b/include/dt-bindings/interrupt-controller/irq.h
+@@ -1,4 +1,4 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
++/* SPDX-License-Identifier: GPL-2.0 OR MIT */
+ /*
+  * This header provides constants for most IRQ bindings.
+  *
+diff --git a/include/dt-bindings/msm/msm-camera.h b/include/dt-bindings/msm/msm-camera.h
+index 3f52d3d0..9735e75f 100644
+--- a/include/dt-bindings/msm/msm-camera.h
++++ b/include/dt-bindings/msm/msm-camera.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2019-2021, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2018-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef __MSM_CAMERA_H
+@@ -40,6 +40,17 @@
+ #define CAM_CPAS_PATH_DATA_OPE_MAX_OFFSET \
+ 	(CAM_CPAS_PATH_DATA_OPE_START_OFFSET + 31)
+ 
++#define CAM_CPAS_PATH_DATA_SFE_START_OFFSET 96
++#define CAM_CPAS_PATH_DATA_SFE_NRDI    (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 0)
++#define CAM_CPAS_PATH_DATA_SFE_RDI0    (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 1)
++#define CAM_CPAS_PATH_DATA_SFE_RDI1    (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 2)
++#define CAM_CPAS_PATH_DATA_SFE_RDI2    (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 3)
++#define CAM_CPAS_PATH_DATA_SFE_RDI3    (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 4)
++#define CAM_CPAS_PATH_DATA_SFE_RDI4    (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 5)
++#define CAM_CPAS_PATH_DATA_SFE_STATS   (CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 6)
++#define CAM_CPAS_PATH_DATA_SFE_MAX_OFFSET \
++	(CAM_CPAS_PATH_DATA_SFE_START_OFFSET + 31)
++
+ #define CAM_CPAS_PATH_DATA_CONSO_OFFSET 256
+ #define CAM_CPAS_PATH_DATA_ALL (CAM_CPAS_PATH_DATA_CONSO_OFFSET + 0)
+ 
+@@ -50,6 +61,9 @@
+ #define CAM_CPAS_PATH_DATA_IFE_RDI_PIXEL_RAW \
+ 	(CAM_CPAS_PATH_DATA_CONSO_OFFSET + 4)
+ #define CAM_CPAS_PATH_DATA_IFE_RDI_ALL (CAM_CPAS_PATH_DATA_CONSO_OFFSET + 5)
++#define CAM_CPAS_PATH_DATA_IFE_UBWC (CAM_CPAS_PATH_DATA_CONSO_OFFSET + 6)
++#define CAM_CPAS_PATH_DATA_IFE_LINEAR_STATS \
++	(CAM_CPAS_PATH_DATA_CONSO_OFFSET + 6)
+ 
+ /* IPE Consolidated paths */
+ #define CAM_CPAS_PATH_DATA_IPE_WR_VID_DISP (CAM_CPAS_PATH_DATA_CONSO_OFFSET + 1)
+@@ -63,18 +77,22 @@
+ #define CAM_CPAS_TRAFFIC_MERGE_SUM_INTERLEAVE 1
+ 
+ /* Feature bit type */
+-#define CAM_CPAS_FEATURE_TYPE_DISABLE        0
+-#define CAM_CPAS_FEATURE_TYPE_ENABLE         1
+-#define CAM_CPAS_FEATURE_TYPE_VALUE          2
++#define CAM_CPAS_FEATURE_TYPE_DISABLE 0
++#define CAM_CPAS_FEATURE_TYPE_ENABLE 1
++#define CAM_CPAS_FEATURE_TYPE_VALUE 2
+ 
+-/* Fuse Feature support ids */
+-#define CAM_CPAS_QCFA_BINNING_ENABLE        0
+-#define CAM_CPAS_SECURE_CAMERA_ENABLE       1
+-#define CAM_CPAS_ISP_FUSE_ID                2
+-#define CAM_CPAS_ISP_PIX_FUSE_ID            3
+-#define CAM_CPAS_MF_HDR_ENABLE              4
+-#define CAM_CPAS_MP_LIMIT_FUSE              5
+-#define CAM_CPAS_FUSE_FEATURE_MAX           6
++/* Feature support bit positions in feature fuse register*/
++#define CAM_CPAS_QCFA_BINNING_ENABLE 0
++#define CAM_CPAS_SECURE_CAMERA_ENABLE 1
++#define CAM_CPAS_MF_HDR_ENABLE 2
++#define CAM_CPAS_MP_LIMIT_FUSE 3
++#define CAM_CPAS_ISP_FUSE      4
++#define CAM_CPAS_ISP_PIX_FUSE  5
++#define CAM_CPAS_ISP_LITE_FUSE 6
++#define CAM_CPAS_SHDR_FUSE     7
++#define CAM_CPAS_CSIPHY_FUSE   8
++#define CAM_CPAS_RT_OT_FUSE    9
++#define CAM_CPAS_FUSE_FEATURE_MAX 10
+ 
+ /* Flash type*/
+ #define CAM_FLASH_TYPE_PMIC 0
+diff --git a/include/dt-bindings/phy/qcom,usb3-11nm-qmp-combo.h b/include/dt-bindings/phy/qcom,usb3-11nm-qmp-combo.h
+index 47a4a78a..ff7fe6ee 100644
+--- a/include/dt-bindings/phy/qcom,usb3-11nm-qmp-combo.h
++++ b/include/dt-bindings/phy/qcom,usb3-11nm-qmp-combo.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2019-2021, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef _DT_BINDINGS_PHY_QCOM_11NM_QMP_COMBO_USB_H
+diff --git a/include/dt-bindings/regulator/qcom,rpm-smd-regulator.h b/include/dt-bindings/regulator/qcom,rpm-smd-regulator.h
+index e16274db..eea45341 100644
+--- a/include/dt-bindings/regulator/qcom,rpm-smd-regulator.h
++++ b/include/dt-bindings/regulator/qcom,rpm-smd-regulator.h
+@@ -1,6 +1,5 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+-/* Copyright (c) 2015, 2017, 2019, The Linux Foundation. All rights reserved. */
+-/* Copyright (c) 2022, Qualcomm Innovation Center, Inc. All rights reserved. */
++/* Copyright (c) 2015, 2017, 2019-2020, The Linux Foundation. All rights reserved. */
+ 
+ #ifndef __QCOM_RPM_SMD_REGULATOR_H
+ #define __QCOM_RPM_SMD_REGULATOR_H
+@@ -16,7 +15,12 @@
+ #define RPM_SMD_REGULATOR_LEVEL_NOM_PLUS	320
+ #define RPM_SMD_REGULATOR_LEVEL_TURBO		384
+ #define RPM_SMD_REGULATOR_LEVEL_TURBO_NO_CPR	416
+-#define RPM_SMD_REGULATOR_LEVEL_SUPER_TURBO	464
+ #define RPM_SMD_REGULATOR_LEVEL_BINNING		512
+ 
++#define RPM_SMD_REGULATOR_MODE_PASS		0
++#define RPM_SMD_REGULATOR_MODE_RET		1
++#define RPM_SMD_REGULATOR_MODE_LPM		2
++#define RPM_SMD_REGULATOR_MODE_AUTO		3
++#define RPM_SMD_REGULATOR_MODE_HPM		4
++
+ #endif
+diff --git a/include/dt-bindings/regulator/qcom,rpmh-regulator-levels.h b/include/dt-bindings/regulator/qcom,rpmh-regulator-levels.h
+index 545864a6..88ee2f37 100644
+--- a/include/dt-bindings/regulator/qcom,rpmh-regulator-levels.h
++++ b/include/dt-bindings/regulator/qcom,rpmh-regulator-levels.h
+@@ -1,27 +1,31 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef __QCOM_RPMH_REGULATOR_LEVELS_H
+ #define __QCOM_RPMH_REGULATOR_LEVELS_H
+ 
+ /* These levels may be used for ARC type RPMh regulators. */
+-#define RPMH_REGULATOR_LEVEL_RETENTION	16
+-#define RPMH_REGULATOR_LEVEL_MIN_SVS	48
+-#define RPMH_REGULATOR_LEVEL_LOW_SVS	64
+-#define RPMH_REGULATOR_LEVEL_LOW_SVS_L1	80
+-#define RPMH_REGULATOR_LEVEL_LOW_SVS_L2	96
+-#define RPMH_REGULATOR_LEVEL_SVS	128
+-#define RPMH_REGULATOR_LEVEL_SVS_L0	144
+-#define RPMH_REGULATOR_LEVEL_SVS_L1	192
+-#define RPMH_REGULATOR_LEVEL_SVS_L2	224
+-#define RPMH_REGULATOR_LEVEL_NOM	256
+-#define RPMH_REGULATOR_LEVEL_NOM_L1	320
+-#define RPMH_REGULATOR_LEVEL_NOM_L2	336
+-#define RPMH_REGULATOR_LEVEL_TURBO	384
+-#define RPMH_REGULATOR_LEVEL_TURBO_L1	416
+-#define RPMH_REGULATOR_LEVEL_MAX	65535
++#define RPMH_REGULATOR_LEVEL_RETENTION		16
++#define RPMH_REGULATOR_LEVEL_MIN_SVS		48
++#define RPMH_REGULATOR_LEVEL_LOW_SVS_D1		56
++#define RPMH_REGULATOR_LEVEL_LOW_SVS		64
++#define RPMH_REGULATOR_LEVEL_LOW_SVS_L1		80
++#define RPMH_REGULATOR_LEVEL_LOW_SVS_L2		96
++#define RPMH_REGULATOR_LEVEL_SVS		128
++#define RPMH_REGULATOR_LEVEL_SVS_L0		144
++#define RPMH_REGULATOR_LEVEL_SVS_L1		192
++#define RPMH_REGULATOR_LEVEL_SVS_L2		224
++#define RPMH_REGULATOR_LEVEL_NOM		256
++#define RPMH_REGULATOR_LEVEL_NOM_L1		320
++#define RPMH_REGULATOR_LEVEL_NOM_L2		336
++#define RPMH_REGULATOR_LEVEL_TURBO		384
++#define RPMH_REGULATOR_LEVEL_TURBO_L1		416
++#define RPMH_REGULATOR_LEVEL_TURBO_L2		432
++#define RPMH_REGULATOR_LEVEL_SUPER_TURBO	448
++#define RPMH_REGULATOR_LEVEL_SUPER_TURBO_NO_CPR	464
++#define RPMH_REGULATOR_LEVEL_MAX		65535
+ 
+ /*
+  * These set constants may be used as the value for qcom,set of an RPMh
+diff --git a/include/dt-bindings/soc/qcom,dcc_v2.h b/include/dt-bindings/soc/qcom,dcc_v2.h
+index ee464589..77769c8e 100644
+--- a/include/dt-bindings/soc/qcom,dcc_v2.h
++++ b/include/dt-bindings/soc/qcom,dcc_v2.h
+@@ -1,4 +1,4 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
+  */
+diff --git a/include/dt-bindings/soc/qcom,ipcc.h b/include/dt-bindings/soc/qcom,ipcc.h
+index 2926cdb4..025f470a 100644
+--- a/include/dt-bindings/soc/qcom,ipcc.h
++++ b/include/dt-bindings/soc/qcom,ipcc.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
+  */
+ 
+ #ifndef __DT_BINDINGS_QCOM_IPCC_H
+@@ -8,6 +8,7 @@
+ 
+ /* Signal IDs for MPROC protocol */
+ #define IPCC_MPROC_SIGNAL_GLINK_QMP	0
++#define IPCC_MPROC_SIGNAL_TZ		1
+ #define IPCC_MPROC_SIGNAL_SMP2P		2
+ #define IPCC_MPROC_SIGNAL_PING		3
+ #define IPCC_MPROC_SIGNAL_MAX		4 /* Used by driver only */
+@@ -33,6 +34,7 @@
+ #define IPCC_CLIENT_PCIE1		14
+ #define IPCC_CLIENT_PCIE2		15
+ #define IPCC_CLIENT_SPSS		16
+-#define IPCC_CLIENT_MAX			17 /* Used by driver only */
++#define IPCC_CLIENT_WPSS		24
++#define IPCC_CLIENT_MAX			25 /* Used by driver only */
+ 
+ #endif
+diff --git a/include/dt-bindings/sound/audio-codec-port-types.h b/include/dt-bindings/sound/audio-codec-port-types.h
+index 0c45ea8c..b50d97c2 100644
+--- a/include/dt-bindings/sound/audio-codec-port-types.h
++++ b/include/dt-bindings/sound/audio-codec-port-types.h
+@@ -1,14 +1,16 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright (c) 2018-2021, The Linux Foundation. All rights reserved. */
++
+ #ifndef __AUDIO_CODEC_PORT_TYPES_H
+ #define __AUDIO_CODEC_PORT_TYPES_H
+ 
+ #define SPKR_L 1
+-#define SPKR_L_BOOST 2
+-#define SPKR_L_COMP 3
++#define SPKR_L_COMP 2
++#define SPKR_L_BOOST 3
+ #define SPKR_L_VI 4
+ #define SPKR_R 5
+-#define SPKR_R_BOOST 6
+-#define SPKR_R_COMP 7
++#define SPKR_R_COMP 6
++#define SPKR_R_BOOST 7
+ #define SPKR_R_VI 8
+ #define HPH_L 9
+ #define HPH_R 10
+@@ -48,5 +50,6 @@
+ #define SWRM_TX3_CH3 44
+ #define SWRM_TX3_CH4 45
+ #define SWRM_PCM_IN 46
++#define SWRM_RX_PCM_IN 47
+ 
+ #endif /* __AUDIO_CODEC_PORT_TYPES_H */
+diff --git a/include/dt-bindings/sound/qcom,gpr.h b/include/dt-bindings/sound/qcom,gpr.h
+index c61a5688..4ac31adb 100644
+--- a/include/dt-bindings/sound/qcom,gpr.h
++++ b/include/dt-bindings/sound/qcom,gpr.h
+@@ -1,5 +1,5 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+-/* Copyright (c) 2021, The Linux Foundation. All rights reserved. */
++/* Copyright (c) 2020-2021, The Linux Foundation. All rights reserved. */
+ #ifndef __DT_BINDINGS_QCOM_GPR_H
+ #define __DT_BINDINGS_QCOM_GPR_H
+ 
+@@ -10,7 +10,8 @@
+ #define GPR_DOMAIN_APPS		0x3
+ #define GPR_DOMAIN_SDSP		0x4
+ #define GPR_DOMAIN_CDSP		0x5
+-#define GPR_DOMAIN_MAX		0x6
++#define GPR_DOMAIN_CC_DSP	0x6
++#define GPR_DOMAIN_MAX		0x7
+ 
+ /* ADSP service IDs */
+ #define GPR_SVC_ADSP_CORE	0x3
+@@ -28,3 +29,4 @@
+ #define GPR_SVC_MAX		0x17
+ 
+ #endif /* __DT_BINDINGS_QCOM_GPR_H */
++
+diff --git a/include/dt-bindings/spmi/spmi.h b/include/dt-bindings/spmi/spmi.h
+index d11e1e54..ad4a4348 100644
+--- a/include/dt-bindings/spmi/spmi.h
++++ b/include/dt-bindings/spmi/spmi.h
+@@ -1,13 +1,5 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /* Copyright (c) 2013, The Linux Foundation. All rights reserved.
+- *
+- * This program is free software; you can redistribute it and/or modify
+- * it under the terms of the GNU General Public License version 2 and
+- * only version 2 as published by the Free Software Foundation.
+- *
+- * This program is distributed in the hope that it will be useful,
+- * but WITHOUT ANY WARRANTY; without even the implied warranty of
+- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- * GNU General Public License for more details.
+  */
+ #ifndef __DT_BINDINGS_SPMI_H
+ #define __DT_BINDINGS_SPMI_H
+diff --git a/include/dt-bindings/thermal/thermal.h b/include/dt-bindings/thermal/thermal.h
+index edd2a15b..bc7babb1 100644
+--- a/include/dt-bindings/thermal/thermal.h
++++ b/include/dt-bindings/thermal/thermal.h
+@@ -1,10 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * This header provides constants for most thermal bindings.
+  *
+  * Copyright (C) 2013 Texas Instruments
+  *	Eduardo Valentin <eduardo.valentin@ti.com>
+- *
+- * GPLv2 only
+  */
+ 
+ #ifndef _DT_BINDINGS_THERMAL_THERMAL_H
+@@ -12,7 +11,6 @@
+ 
+ /* On cooling devices upper and lower limits */
+ #define THERMAL_NO_LIMIT		(~0)
+-#define THERMAL_MAX_LIMIT		(THERMAL_NO_LIMIT - 1)
+ 
+ #endif
+ 
+diff --git a/scripts/gcc-wrapper.py b/scripts/gcc-wrapper.py
+index 40dc9fb9..2ba20dae 100755
+--- a/scripts/gcc-wrapper.py
++++ b/scripts/gcc-wrapper.py
+@@ -31,7 +31,7 @@ def interpret_warning(line):
+     line = line.rstrip('\n')
+     m = warning_re.match(line)
+     if m and m.group(2) not in allowed_warnings:
+-        print "error, forbidden warning:", m.group(2)
++        print("error, forbidden warning:", m.group(2))
+ 
+         # If there is a warning, remove any object if it exists.
+         if ofile:
