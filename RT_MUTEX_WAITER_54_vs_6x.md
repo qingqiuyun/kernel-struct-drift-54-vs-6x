@@ -1,5 +1,7 @@
 # `rt_mutex_waiter` 结构体：Linux 5.4 与 6.x 的布局差异（学术论文素材）
 
+> English version: [`RT_MUTEX_WAITER_54_vs_6x.en.md`](RT_MUTEX_WAITER_54_vs_6x.en.md)
+>
 > 数据来源：
 > - **5.4 侧**：本地编译的 `vivo Y31s / holi / SM4350` vmlinux（Linux 5.4.210，`CONFIG_DEBUG_INFO=y`），用 `pahole -C` 从 DWARF 实测。
 > - **6.x 侧**：上游 Linux v6.6 公开源码 `kernel/locking/rtmutex_common.h`（`struct rt_waiter_node` / `struct rt_mutex_waiter` 权威定义），并与目标 PoC 的 `FAKE_WAITER_*` 偏移交叉验证（完全吻合）。

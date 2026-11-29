@@ -1,5 +1,7 @@
 # Nebula Kernel Research — Linux 5.4 与 6.x 内核结构体差异分析
 
+> English version: [`README.en.md`](README.en.md) · English audit report: [`KERNEL_CONFIG_AUDIT.en.md`](KERNEL_CONFIG_AUDIT.en.md)
+
 > 本仓库收录**已完成并可核验**的内核结构分析、偏移提取方法、防御机制观察文档，
 > 以及研究者本地提供的 GPU（KGSL）竞态研究样本 `ex.c`（仅作偏移交叉验证用途）。
 
@@ -88,8 +90,10 @@
 
 | 文件 | 说明 |
 |---|---|
-| `RT_MUTEX_WAITER_54_vs_6x.md` | `rt_mutex_waiter` 逐字段偏移对比（论文核心表） |
+| `RT_MUTEX_WAITER_54_vs_6x.md` / `.en.md` | `rt_mutex_waiter` 逐字段偏移对比（论文核心表，中/英） |
 | `KERNEL_CONFIG_AUDIT.md` | 内核配置静态审计与加固报告（KSPP/GKI/CIS 基线比对，14 项发现，公开脱敏版） |
+| `KERNEL_CONFIG_AUDIT.en.md` | 上述审计报告的英文版 |
+| `README.en.md` | 本仓库说明的英文版 |
 | `OFFSETS_REPORT.md` | `target.h` 偏移提取报告 |
 | `target.h` | 最终偏移表（27 符号 + 73 字段） |
 | `ex.c` | GPU（KGSL）竞态研究样本；5.4 偏移交叉验证（见 4.1 节） |
