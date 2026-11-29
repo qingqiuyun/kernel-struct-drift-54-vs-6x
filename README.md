@@ -69,6 +69,8 @@
 - **`kptr_restrict`**：Android 通常在 init.rc 设为 2，`/proc/kallsyms` 对非 root 全 0，直接读符号路径不可用。
 - **VA 布局常量失效**：目标内核 VA39（`PAGE_OFFSET=0xffffff8000000000`），6.x 研究代码普遍按 VA52（`0xffffffc000000000`）硬编码，跨版本直接失配。
 
+从**配置加固**视角看，该内核基线已就位 CFI、影子栈、KPTI、PAN、KASLR、SELinux、HARDENED_USERCOPY 与全套 Spectre 缓解；薄弱点集中在模块签名校验、非特权 BPF 默认值与信息泄露面。完整的 KSPP/GKI/CIS 基线比对、14 项发现与加固路线图见 [`KERNEL_CONFIG_AUDIT.md`](KERNEL_CONFIG_AUDIT.md)（公开脱敏版）。
+
 ## 6. 项目状态与边界
 
 | 项 | 状态 |
@@ -87,6 +89,7 @@
 | 文件 | 说明 |
 |---|---|
 | `RT_MUTEX_WAITER_54_vs_6x.md` | `rt_mutex_waiter` 逐字段偏移对比（论文核心表） |
+| `KERNEL_CONFIG_AUDIT.md` | 内核配置静态审计与加固报告（KSPP/GKI/CIS 基线比对，14 项发现，公开脱敏版） |
 | `OFFSETS_REPORT.md` | `target.h` 偏移提取报告 |
 | `target.h` | 最终偏移表（27 符号 + 73 字段） |
 | `ex.c` | GPU（KGSL）竞态研究样本；5.4 偏移交叉验证（见 4.1 节） |
